@@ -1,0 +1,313 @@
+:root{
+  --sky: #bde6ff;
+  --sea: #7ec8e3;
+  --pink: #ffd1e8;
+  --rose: #ffb3d6;
+  --text: #1b2a41;
+  --white: #ffffff;
+}
+
+*{box-sizing:border-box}
+
+body.bg{
+  min-height:100vh;
+  margin:0;
+  background: linear-gradient(160deg, var(--sky), var(--pink));
+  background-attachment: fixed;
+  font-family: 'Prompt', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: var(--text);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+
+.container{width:100%; max-width:720px;}
+
+.hero{ text-align:center; margin-bottom:16px; }
+
+.title{margin:0 0 8px 0; font-weight:700;}
+.title.big{ font-size: clamp(28px, 5vw, 42px); }
+
+.subtitle{margin:0 0 16px 0; opacity:.9;}
+
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.75));
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,.6);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(27,42,65,.12);
+}
+
+.card.center{ text-align:center; }
+
+.label{ display:block; margin-bottom:6px; font-weight:600; }
+.input{
+  width:100%;
+  padding:12px 14px;
+  border-radius:14px;
+  border:1px solid rgba(27,42,65,.15);
+  background: var(--white);
+  outline:none;
+  transition: box-shadow .2s, border-color .2s;
+  margin-bottom:12px;
+  font-size:16px;
+}
+.input:focus{ box-shadow:0 0 0 3px rgba(126,200,227,.25); border-color: var(--sea); }
+
+.btn{
+  display:inline-block;
+  padding:12px 18px;
+  border:none;
+  border-radius:16px;
+  background: linear-gradient(90deg, var(--sea), var(--rose));
+  color:#092032;
+  font-weight:700;
+  cursor:pointer;
+  transition: transform .06s ease-in-out, filter .15s;
+}
+.btn:active{ transform: translateY(1px); }
+.btn:hover{ filter: brightness(1.03); }
+
+.hint{ font-size: 12px; opacity:.8; }
+.footer{ text-align:center; margin-top:20px; opacity:.7; }
+
+.envelope{
+  font-size:56px;
+  animation: float 3s ease-in-out infinite;
+  margin-bottom:8px;
+}
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+
+.fancy{
+  font-size: clamp(30px,6vw,48px);
+  background: linear-gradient(90deg, var(--sea), var(--pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s infinite linear;
+}
+
+@keyframes shimmer {
+  0% { filter: brightness(1); }
+  50% { filter: brightness(1.3); }
+  100% { filter: brightness(1); }
+}
+
+.pulse{
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+/* Stronger gradient headline but same colors */
+.fancy.strong{
+  font-weight: 900;
+  filter: drop-shadow(0 2px 0 rgba(9,32,50,.1)) drop-shadow(0 6px 16px rgba(9,32,50,.15));
+}
+
+/* Glow animation and gentle float for index title */
+.glow{
+  animation: shimmer 3s infinite linear, float 4s ease-in-out infinite;
+}
+
+/* Status indicator (ลูกกระตา) */
+.status-row{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-top:6px;
+  font-size:14px;
+  opacity:.95;
+}
+.status-dot{
+  width:14px; height:14px; border-radius:50%;
+  background: linear-gradient(180deg,#c9ced6,#aab6c3);
+  box-shadow: inset 0 0 4px rgba(0,0,0,.2);
+  transition: transform .15s, background .2s, box-shadow .2s;
+}
+.status-dot.ok{
+  background: linear-gradient(180deg,#9be7c4,#4dd0a1);
+  box-shadow: 0 0 8px rgba(77,208,161,.6);
+  transform: scale(1.1);
+}
+.status-dot.bad{
+  background: linear-gradient(180deg,#ffc0cb,#ff6b81);
+  box-shadow: 0 0 8px rgba(255,107,129,.6);
+  transform: scale(1.1);
+}
+.status-text{ font-weight:600; }
+
+/* Keep existing .fancy shimmer but make it more visible without changing colors */
+.fancy{
+  font-size: clamp(30px,6vw,48px);
+  background: linear-gradient(90deg, var(--sea), var(--pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s infinite linear;
+}
+
+@keyframes shimmer {
+  0% { filter: brightness(1); }
+  50% { filter: brightness(1.35); }
+  100% { filter: brightness(1); }
+}
+
+/* Floating hearts effect */
+#fx-layer{
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 999;
+}
+.heart{
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, var(--sea), var(--pink));
+  box-shadow: 0 0 10px rgba(255, 179, 214, .5), 0 0 10px rgba(126,200,227,.5);
+  opacity: .9;
+  animation: rise 2.4s ease-out forwards, wiggle 2.4s ease-in-out;
+}
+.heart:before, .heart:after{
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: inherit;
+  left: 0;
+  top: -8px;
+}
+.heart:after{
+  left: -8px;
+  top: 0;
+}
+@keyframes rise{
+  0% { transform: translateY(0) scale(0.7) rotate(45deg); opacity: .9; }
+  70% { opacity: .9; }
+  100% { transform: translateY(-180px) scale(1.1) rotate(45deg); opacity: 0; }
+}
+@keyframes wiggle{
+  0% { margin-left: 0; }
+  50% { margin-left: 10px; }
+  100% { margin-left: -6px; }
+}
+
+.input-wrap{ position:relative; }
+.input-wrap .eye{
+  position:absolute;
+  right:8px; top:50%;
+  transform: translateY(-50%);
+  border:none; background:transparent; cursor:pointer;
+  font-size:18px; opacity:.75;
+}
+.input-wrap .eye:hover{ opacity:1; }
+
+/* SweetAlert themed backgrounds and animated titles */
+.swal2-popup.swal-gradient,
+.swal-gradient{
+  background: linear-gradient(160deg, rgba(189,230,255,.95), rgba(255,209,232,.95)) !important;
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,.6);
+  border-radius: 20px !important;
+}
+.swal-gradient-good{
+  background: linear-gradient(160deg, rgba(189,230,255,.97), rgba(255,209,232,.97)) !important;
+}
+
+.swal-title-gradient-good{
+  background: linear-gradient(90deg, var(--sea), var(--pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 900;
+  text-shadow: 0 2px 0 rgba(9,32,50,.08);
+}
+.swal-title-gradient-bad{
+  background: linear-gradient(90deg, #ff6b81, var(--pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 900;
+  text-shadow: 0 2px 0 rgba(32,9,24,.08);
+}
+
+/* Animations */
+@keyframes shakeX {
+  0%,100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+.error-shake{ animation: shakeX .5s ease-in-out; }
+
+@keyframes popIn {
+  0% { transform: scale(.9); opacity: .8; }
+  60% { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1); }
+}
+.success-pop{ animation: popIn .6s ease-out; }
+
+/* Letter popup styles */
+.swal-letter-title{
+  background: linear-gradient(90deg, var(--sea), var(--pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 900;
+  text-shadow: 0 2px 0 rgba(9,32,50,.12), 0 8px 24px rgba(9,32,50,.15);
+  animation: tiltGlow 2.2s ease-in-out infinite;
+  transform-origin: center;
+}
+@keyframes tiltGlow{
+  0% { transform: perspective(400px) rotateX(0) rotateY(0); }
+  50% { transform: perspective(400px) rotateX(6deg) rotateY(-6deg); }
+  100% { transform: perspective(400px) rotateX(0) rotateY(0); }
+}
+
+.swal-letter-body{
+  padding-top: 4px !important;
+}
+
+.letter-text-gradient{
+  font-size: 1.06rem;
+  line-height: 1.6;
+  font-weight: 800;
+  background: linear-gradient(90deg, #2b5b7a, #9a2c5f);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 1px 0 rgba(255,255,255,.4), 0 10px 24px rgba(27,42,65,.12);
+  animation: textPop .7s ease-out both;
+}
+@keyframes textPop{
+  0% { transform: translateY(6px) scale(.98); opacity: .0; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* Heartbeat animation for ❤️ */
+.heart-beat{ display:inline-block; animation: heartbeat 1s ease-in-out infinite; }
+@keyframes heartbeat{
+  0% { transform: scale(1); }
+  25% { transform: scale(1.18); }
+  40% { transform: scale(1); }
+  60% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+/* Stronger error text for "จำวันครบรอบของเราไม่ได้สินะเธอ T^T" */
+.swal-title-gradient-bad{
+  background: linear-gradient(90deg, #d7263d, #ff7aa2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 900;
+  text-shadow: 0 2px 0 rgba(0,0,0,.18), 0 8px 22px rgba(255,107,129,.35);
+}
